@@ -5,6 +5,6 @@
 // anonKey : sb_publishable_ 로 시작하는 Publishable key
 // secret 키, service_role 키, DB 비밀번호, API 키들은 절대 넣지 마세요. 이 파일은 누구나 볼 수 있습니다.
 window.MEETING_CONFIG = {
-  url: 'https://여기에-프로젝트주소.supabase.co',
-  anonKey: '여기에-publishable-key'
+  url: 'https://wyghnenvkqgtgdxnqatf.supabase.co',
+  anonKey: 'sb_publishable_oTt5XrGgogAeg3t8zefO1A_MvFvCzpa'
 };

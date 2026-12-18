@@ -1,6 +1,6 @@
 -- 회의록 앱 Supabase 설정
 -- 새 Supabase 프로젝트의 SQL Editor에 전체를 붙여 넣고 Run 하세요.
--- 바꿀 곳은 맨 아래 "스케줄러" 부분의 프로젝트 주소 두 군데뿐입니다.
+-- 이 저장소의 프로젝트(wyghnenvkqgtgdxnqatf)에는 이미 실행해 두었습니다. 다른 프로젝트에 쓸 때는 맨 아래 주소 두 군데를 바꾸세요.
 -- 여러 번 실행해도 안전합니다.
 
 -- ─────────────────────────────────────────────
@@ -135,7 +135,7 @@ create policy rec_delete on storage.objects for delete to authenticated
 -- ─────────────────────────────────────────────
 -- 4. 스케줄러: 1분마다 처리 대기 중인 회의가 있으면 서버 함수를 깨움.
 --    휴대폰 앱을 닫아도 정리가 진행되게 하는 장치입니다.
---    아래 두 줄의 https://여기에-프로젝트주소.supabase.co 를 내 프로젝트 주소로 바꾸세요.
+--    아래 두 줄의 주소는 이 프로젝트(wyghnenvkqgtgdxnqatf) 주소로 이미 바꿔 두었습니다.
 -- ─────────────────────────────────────────────
 create extension if not exists pg_cron with schema pg_catalog;
 create extension if not exists pg_net with schema extensions;
@@ -145,7 +145,7 @@ select cron.schedule(
   '* * * * *',
   $$
   select net.http_post(
-    url := 'https://여기에-프로젝트주소.supabase.co/functions/v1/meeting',
+    url := 'https://wyghnenvkqgtgdxnqatf.supabase.co/functions/v1/meeting',
     headers := '{"Content-Type": "application/json"}'::jsonb,
     body := '{"action": "tick"}'::jsonb
   )
@@ -162,7 +162,7 @@ select cron.schedule(
   '0 19 * * *',
   $$
   select net.http_post(
-    url := 'https://여기에-프로젝트주소.supabase.co/functions/v1/meeting',
+    url := 'https://wyghnenvkqgtgdxnqatf.supabase.co/functions/v1/meeting',
     headers := '{"Content-Type": "application/json"}'::jsonb,
     body := '{"action": "cleanup"}'::jsonb
   );
