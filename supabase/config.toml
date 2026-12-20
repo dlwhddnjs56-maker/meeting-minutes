@@ -2,6 +2,6 @@
 project_id = "meeting"
 
 [functions.meeting]
-# 스케줄러와 CLOVA가 로그인 없이 이 함수를 부르므로 꺼 둡니다.
+# 스케줄러가 로그인 없이 이 함수를 부르므로 꺼 둡니다.
 # 메일 발송과 연결 점검은 함수 안에서 로그인 여부를 직접 확인합니다.
 verify_jwt = false

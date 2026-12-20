@@ -48,6 +48,8 @@ create table if not exists public.meetings (
   sent_at          timestamptz,
   sent_to          jsonb,
   audio_deleted_at timestamptz,
+  work             jsonb,        -- 회의록 작성 진행 상황(긴 회의를 나눠 정리할 때)
+  next_try_at      timestamptz,  -- 무료 사용량 한도에 걸렸을 때 다시 시도할 시각
   created_at       timestamptz not null default now(),
   updated_at       timestamptz not null default now()
 );
@@ -65,8 +67,16 @@ create table if not exists public.meeting_segments (
   stt_token  text,
   transcript jsonb,
   error      text,
+  done_bytes bigint not null default 0,  -- 음성 인식을 마친 위치(바이트)
+  audio_ms   bigint not null default 0,  -- 음성 인식을 마친 길이(ms)
   primary key (meeting_id, seg)
 );
+
+-- 예전 버전에서 만든 표에 새 칸 추가 (여러 번 실행해도 안전)
+alter table public.meetings add column if not exists work jsonb;
+alter table public.meetings add column if not exists next_try_at timestamptz;
+alter table public.meeting_segments add column if not exists done_bytes bigint not null default 0;
+alter table public.meeting_segments add column if not exists audio_ms bigint not null default 0;
 
 -- updated_at 자동 갱신
 create or replace function public.touch_updated_at() returns trigger
