@@ -4,7 +4,7 @@
 커핑 노트와 같은 방식(GitHub Pages 웹페이지 + Supabase)이고, 휴대폰 홈 화면에 추가해서 씁니다.
 
 음성 인식과 회의록 작성은 Groq 무료 플랜, 메일은 Gmail, 서버는 Supabase 무료 플랜을 씁니다. 결제 수단을 등록하지 않으므로 비용이 나가지 않습니다.
-유료 구성(CLOVA Speech + Claude, 화자 구분 지원)은 `v1-clova-claude` 태그에 그대로 남아 있습니다.
+유료 구성(CLOVA Speech + Claude, 화자 구분 지원)은 커밋 `d0f68e7`(GitHub 저장소 → Commits에서 "Supabase 프로젝트 연결 정보 입력")에 그대로 남아 있습니다.
 
 ## 무료 구성의 한계
 
